@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打车</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #FF69B4;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --bg-gradient: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        }
+        
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* 头部样式 */
+
+
+        header {
+            width: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            display: flex;
+            position: relative;
+    height: 320px;
+    min-height: 180px; /
+        }
+
+        .header-title {
+    text-align: center;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+}
+             
+            .logo-placeholder {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            }
+
+
+
+        h1 {
+            font-size: 5.4rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            opacity: 0.9;
+            font-weight: 300;
+     text-align: center;
+
+        }
+
+        /* 控制面板样式 */
+        .control-panel {
+            background: transparent;
+            padding: 15px 20px;
+            margin: 0 auto;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 0px 0px rgba(0, 0, 0, 0);
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            border: 1px solid rgba(255, 255, 255, 0);
+            backdrop-filter: blur(5px);
+        }
+
+        .control-btn {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-btn:hover {
+            background: linear-gradient(to right, var(--accent-color), #FF1493);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: transparent;
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .dialogue-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .dialogue {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            transform: translateZ(0);
+            will-change: transform, opacity;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+        
+        .sentence-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            margin-bottom: 12px;
+            justify-content: flex-start;
+        }
+        
+        .char-block {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 3px;
+            position: relative;
+        }
+        
+        .pinyin {
+            font-size: 13px;
+            color: var(--accent-color);
+            margin-bottom: 3px;
+            height: 18px;
+            display: flex;
+            align-items: flex-end;
+            font-weight: 500;
+        }
+        
+        .hanzi {
+            font-size: 22px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 2px 4px;
+            border-radius: 4px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        
+        .hanzi:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .hanzi.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .tooltiptext {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tooltiptext::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: var(--accent-color);
+        }
+        
+        .hanzi:hover .tooltiptext,
+        .hanzi.active .tooltiptext {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .bulgarian {
+            font-size: 17px;
+            color: var(--primary-color);
+            font-style: italic;
+            text-align: left;
+            margin-top: 12px;
+            padding: 10px 15px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        /* 按钮容器样式 */
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: flex-end;
+        }
+        
+        .play-btn {
+            cursor: pointer;
+            background: linear-gradient(to right, var(--accent-color), #FF1493);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 15px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            transform: translateZ(0);
+        }
+        
+        .play-btn:hover {
+            background: linear-gradient(to right, #FF1493, #C71585);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .play-btn:active {
+            transform: translateY(0);
+        }
+        
+        .sentence-control-btn {
+            cursor: pointer;
+            background: linear-gradient(to right, var(--primary-color), #2e86c1);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 15px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            transform: translateZ(0);
+        }
+        
+        .sentence-control-btn:hover {
+            background: linear-gradient(to right, #2e86c1, #1b4f72);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sentence-control-btn:active {
+            transform: translateY(0);
+        }
+        
+        .expression-title {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin: 40px 0 15px;
+            font-weight: 600;
+            position: relative;
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            border-top: 2px dashed rgba(255, 105, 180, 0.3);
+            border-bottom: 2px dashed rgba(255, 105, 180, 0.3);
+        }
+        
+        .expression-title::before {
+            content: '💬';
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .example-container {
+            background: linear-gradient(to right, rgba(255, 240, 245, 0.8), rgba(255, 228, 225, 0.8));
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid var(--accent-color);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+        }
+        
+        .example-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30,20 Q50,0 70,20 T90,20" fill="none" stroke="rgba(255,105,180,0.2)" stroke-width="2"/></svg>');
+            background-size: contain;
+            opacity: 0.5;
+        }
+        
+        .example-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .example-title::before {
+            content: '📝';
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+        
+        .link-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .link-container a {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .link-container a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* 加载指示器 */
+        .loading-indicator {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        /* 音频播放器样式 */
+        .audio-player {
+            display: none;
+        }
+        
+        /* 拼音和汉字隐藏状态 */
+        .pinyin.hidden {
+            display: none;
+        }
+        
+        .hanzi.hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .subtitle {
+                font-size: 0.8rem;
+            }
+
+          
+            .dialogue {
+                padding: 18px;
+            }
+            
+            .pinyin {
+                font-size: 12px;
+            }
+            
+            .hanzi {
+                font-size: 20px;
+                height: 30px;
+            }
+            
+            .bulgarian {
+                font-size: 16px;
+            }
+                        
+            .play-btn, .sentence-control-btn {
+                height: 30px;
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .expression-title {
+                font-size: 1.2rem;
+            }
+            
+            .control-panel {
+                padding: 12px 15px;
+                gap: 10px;
+            }
+            
+            .control-btn {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+            
+            .button-container {
+                gap: 8px;
+            }
+        }
+
+
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px;
+            }
+            
+            .logo-placeholder {
+                width: 50px;
+                height: 50px;
+                top: 15px;
+                left: 15px;
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+
+            
+            header {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+
+        @media (max-width: 480px) {
+
+    .logo-placeholder {
+        top: 10px;
+        left: 10px;
+        width: 40px;
+        height: 40px;
+        font-size: 0.8rem;
+    }
+            .sentence-container {
+                justify-content: center;
+            }
+            
+            .char-block {
+                margin: 0 2px;
+            }
+            
+            .pinyin {
+                font-size: 11px;
+            }
+            
+            .hanzi {
+                font-size: 18px;
+                height: 28px;
+                padding: 1px 3px;
+            }
+            
+            .button-container {
+                margin-top: 10px;
+                justify-content: center;
+            }
+            
+            .tooltiptext {
+                font-size: 12px;
+                padding: 8px 12px;
+                white-space: normal;
+                max-width: 150px;
+                text-align: center;
+            }
+            
+            .dialogue-container {
+                gap: 20px;
+            }
+            
+            .content {
+                padding: 15px 10px;
+            }
+            
+
+
+            
+            .control-panel {
+                padding: 10px;
+                gap: 8px;
+            }
+            
+            .control-btn {
+                padding: 5px 10px;
+                font-size: 12px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dialogue {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        .dialogue:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .dialogue:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        .dialogue:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+        
+        .dialogue:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+        
+        /* 移动设备工具提示优化 */
+        @media (hover: none) and (pointer: coarse) {
+            .hanzi:hover {
+                background-color: transparent;
+                color: inherit;
+            }
+            
+            .tooltiptext {
+                position: fixed;
+                bottom: auto;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                margin-bottom: 0;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                max-width: 80vw;
+                text-align: center;
+            }
+            
+            .tooltiptext::after {
+                display: none;
+            }
+        }
+
+        /* 优化滚动性能 */
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+
+
+    </style>
+
+
+</head>
+<body class="smooth-scroll">
+
+      
+
+    <!-- 普通头部，随页面滚动 -->
+    <header id="mainHeader">
+    <div=logo-placeholder>
+<img src="data:image/png;base64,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" alt="装饰图" class="relative-img">
+       </div>
+        <div class="header-title">
+            <h1>打车</h1>
+            <p class="subtitle">dǎi chē</p>
+            <p class="subtitle">Вземам такси/кола</p>
+        </div>
+            </header>
+    
+    <!-- 控制面板 -->
+    <div class="control-panel">
+        <button class="control-btn" id="hideAllPinyin">一键去掉拼音</button>
+        <button class="control-btn" id="hideAllHanzi">一键去掉汉字</button>
+        <button class="control-btn" id="resetAll">恢复所有</button>
+    </div>
+    
+    <!-- 加载指示器 -->
+    <div class="loading-indicator" id="loadingIndicator">
+        加载音频中...
+    </div>
+    
+    <!-- 隐藏的音频播放器 -->
+    <audio class="audio-player" id="audioPlayer" preload="none"></audio>
+    
+    <div class="container">
+        <div class="content">
+            <div class="dialogue-container">
+<!-- 1 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">chē</span><span class="hanzi">车<span class="tooltiptext">кола</span></span></span>
+        <span class="char-block"><span class="pinyin">hái</span><span class="hanzi">还<span class="tooltiptext">още</span></span></span>
+        <span class="char-block"><span class="pinyin">méi</span><span class="hanzi">没<span class="tooltiptext">все още не</span></span></span>
+        <span class="char-block"><span class="pinyin">dào</span><span class="hanzi">到<span class="tooltiptext">пристигна</span></span></span>
+        <span class="char-block"><span class="pinyin">ma</span><span class="hanzi">吗<span class="tooltiptext">ли</span></span></span>
+        <span class="hanzi">？</span>
+    </div>
+    <span class="bulgarian">Колата още не е пристигнала ли?</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue1.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 2 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">shì</span><span class="hanzi">是<span class="tooltiptext">е</span></span></span>
+        <span class="char-block"><span class="pinyin">bú</span><span class="hanzi">不<span class="tooltiptext">не</span></span></span>
+        <span class="char-block"><span class="pinyin">shì</span><span class="hanzi">是<span class="tooltiptext">е</span></span></span>
+        <span class="char-block"><span class="pinyin">shàng chē</span><span class="hanzi">上 车<span class="tooltiptext">качвам се в колата</span></span></span>
+        <span class="char-block"><span class="pinyin">diǎn</span><span class="hanzi">点<span class="tooltiptext">дочка（地点dìdiǎn：място）</span></span></span>
+        <span class="char-block"><span class="pinyin">gǎo cuò</span><span class="hanzi">搞 错<span class="tooltiptext">обърква</span></span></span>
+        <span class="char-block"><span class="pinyin">le</span><span class="hanzi">了<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">？</span>
+    </div>
+    <span class="bulgarian">Дали не сме объркали мястото за качване?</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue2.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 3 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">shì</span><span class="hanzi">是<span class="tooltiptext">е</span></span></span>
+        <span class="char-block"><span class="pinyin">duì de</span><span class="hanzi">对 的<span class="tooltiptext">правилен</span></span></span>
+        <span class="char-block"><span class="pinyin">a</span><span class="hanzi">啊<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">，</span>
+        <span class="hanzi">“</span>
+        <span class="char-block"><span class="pinyin">huān xǐ</span><span class="hanzi">欢 喜<span class="tooltiptext">щастие</span></span></span>
+        <span class="char-block"><span class="pinyin">gōng sī</span><span class="hanzi">公 司<span class="tooltiptext">компания</span></span></span>
+        <span class="char-block"><span class="pinyin">nán mén</span><span class="hanzi">南 门<span class="tooltiptext">южна порта</span></span></span>
+        <span class="hanzi">”。</span>
+    </div>
+    <span class="bulgarian">Правилно е — „Южната порта на компания Хуанси“.</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue3.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 4 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">chē pái</span><span class="hanzi">车 牌<span class="tooltiptext">кола; превозни средства табела</span></span></span>
+        <span class="char-block"><span class="pinyin">hào</span><span class="hanzi">号<span class="tooltiptext">номер</span></span></span>
+        <span class="char-block"><span class="pinyin">shì</span><span class="hanzi">是<span class="tooltiptext">е</span></span></span>
+        <span class="char-block"><span class="pinyin">duō shao</span><span class="hanzi">多 少<span class="tooltiptext">колко</span></span></span>
+        <span class="char-block"><span class="pinyin">ya</span><span class="hanzi">呀<span class="tooltiptext">(частица, омекотява тона)</span></span></span>
+        <span class="hanzi">？</span>
+    </div>
+    <span class="bulgarian">Какъв е номерът на колата?</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue4.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 5 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">hù</span><span class="hanzi">沪<span class="tooltiptext">(съкращение на上海)</span></span></span>
+        <span class="hanzi">ABC</span>
+        <span class="char-block"><span class="pinyin">yī èr sān</span><span class="hanzi">123<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">。</span>
+        <span class="char-block"><span class="pinyin">zōng sè de</span><span class="hanzi">棕 色 的<span class="tooltiptext">кафяв</span></span></span>
+        <span class="hanzi">。</span>
+    </div>
+    <span class="bulgarian">Hù ABC123. Кафява е.</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue5.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 6 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">éi</span><span class="hanzi">诶<span class="tooltiptext">ей</span></span></span>
+        <span class="hanzi">，</span>
+        <span class="char-block"><span class="pinyin">sī jī</span><span class="hanzi">司 机<span class="tooltiptext">шофьор</span></span></span>
+        <span class="char-block"><span class="pinyin">gěi</span><span class="hanzi">给<span class="tooltiptext">дава / към</span></span></span>
+        <span class="char-block"><span class="pinyin">wǒ</span><span class="hanzi">我<span class="tooltiptext">аз / на мен</span></span></span>
+        <span class="char-block"><span class="pinyin">dǎ diànhuà</span><span class="hanzi">打 电 话<span class="tooltiptext">звъня</span></span></span>
+        <span class="char-block"><span class="pinyin">le</span><span class="hanzi">了<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">。</span>
+    </div>
+    <span class="bulgarian">Ей, шофьорът ми се обади.</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue6.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 7 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">wéi</span><span class="hanzi">喂<span class="tooltiptext">ало</span></span></span>
+        <span class="hanzi">，</span>
+        <span class="char-block"><span class="pinyin">nín hǎo</span><span class="hanzi">您 好<span class="tooltiptext">здравейте</span></span></span>
+        <span class="char-block"><span class="pinyin"></span><span class="hanzi"><span class="tooltiptext"></span></span></span>
+        <span class="hanzi">！</span>
+    </div>
+    <span class="bulgarian">Ало, здравейте!</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue7.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 8 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">bù hǎo yì si</span><span class="hanzi">不 好 意 思<span class="tooltiptext">извинявайте</span></span></span>
+        <span class="char-block"><span class="pinyin">a</span><span class="hanzi">啊<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">，</span>
+</div>
+    <span class="bulgarian">Извинявайте,</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue8.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 9 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">wǒ zhè biān</span><span class="hanzi">我 这 边<span class="tooltiptext">тук при мен</span></span></span>
+        <span class="char-block"><span class="pinyin">dǔ chē</span><span class="hanzi">堵 车<span class="tooltiptext">(глагол) задръстване</span></span></span>
+        <span class="char-block"><span class="pinyin">le</span><span class="hanzi">了<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">，</span>
+    </div>
+    <span class="bulgarian">Тук при мен има задръстване,</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue9.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 10 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">kě néng</span><span class="hanzi">可能<span class="tooltiptext">вероятно</span></span></span>
+        <span class="char-block"><span class="pinyin">zài</span><span class="hanzi">再<span class="tooltiptext">пак / още</span></span></span>
+        <span class="char-block"><span class="pinyin">yǒu</span><span class="hanzi">有<span class="tooltiptext">има</span></span></span>
+        <span class="char-block"><span class="pinyin">shí lái fēnzhōng</span><span class="hanzi">十 来 分 钟<span class="tooltiptext">(= “十几分钟”) повече от 10 и по-малко от 20 минути</span></span></span>
+        <span class="char-block"><span class="pinyin">cái</span><span class="hanzi">才<span class="tooltiptext">чак тогава</span></span></span>
+        <span class="char-block"><span class="pinyin">néng</span><span class="hanzi">能<span class="tooltiptext">мога да</span></span></span>
+        <span class="char-block"><span class="pinyin">dào</span><span class="hanzi">到<span class="tooltiptext">пристигна</span></span></span>
+        <span class="hanzi">。</span>
+    </div>
+    <span class="bulgarian">Може би ще пристигна след още 10~20 минути.</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue10.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 11 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="hanzi">（</span>
+        <span class="char-block"><span class="pinyin">shí wǔ fēn zhōng</span><span class="hanzi">十 五 分 钟<span class="tooltiptext">15 минути</span></span></span>
+        <span class="char-block"><span class="pinyin">hòu</span><span class="hanzi">后<span class="tooltiptext">след</span></span></span>
+        <span class="hanzi">）</span>
+    </div>
+    <span class="bulgarian">(след 15 минути)</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue11.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 12 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">kàn</span><span class="hanzi">看<span class="tooltiptext">виж</span></span></span>
+        <span class="hanzi">，</span>
+        <span class="char-block"><span class="pinyin">lái</span><span class="hanzi">来<span class="tooltiptext">дойде</span></span></span>
+        <span class="char-block"><span class="pinyin">le</span><span class="hanzi">了<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">！</span>
+    </div>
+    <span class="bulgarian">Виж, (колата) дойде!</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue12.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 13 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">zhōng yú</span><span class="hanzi">终 于<span class="tooltiptext">най-накрая</span></span></span>
+        <span class="char-block"><span class="pinyin">dào</span><span class="hanzi">到<span class="tooltiptext">пристигна</span></span></span>
+        <span class="char-block"><span class="pinyin">le</span><span class="hanzi">了<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">！</span>
+        <span class="char-block"><span class="pinyin">zhēn</span><span class="hanzi">真<span class="tooltiptext">наистина</span></span></span>
+        <span class="char-block"><span class="pinyin">bào qiàn</span><span class="hanzi">抱 歉<span class="tooltiptext">съжалявам</span></span></span>
+        <span class="hanzi">，</span>
+        <span class="char-block"><span class="pinyin">ràng</span><span class="hanzi">让<span class="tooltiptext">накарам някого да…</span></span></span>
+        <span class="char-block"><span class="pinyin">nǐ men</span><span class="hanzi">你 们<span class="tooltiptext">вие</span></span></span>
+        <span class="char-block"><span class="pinyin">děng</span><span class="hanzi">等<span class="tooltiptext">чакате</span></span></span>
+        <span class="char-block"><span class="pinyin">le</span><span class="hanzi">了<span class="tooltiptext"></span></span></span>
+        <span class="char-block"><span class="pinyin">zhè me</span><span class="hanzi">这 么<span class="tooltiptext">толкова</span></span></span>
+        <span class="char-block"><span class="pinyin">jiǔ</span><span class="hanzi">久<span class="tooltiptext">дълго време</span></span></span>
+        <span class="hanzi">！</span>
+    </div>
+    <span class="bulgarian">Най-накрая пристигнах! Много съжалявам, че ви накарах да чакате толкова дълго!</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue13.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 14 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">hā hā</span><span class="hanzi">哈 哈<span class="tooltiptext">хаха</span></span></span>
+        <span class="hanzi">！</span>
+        <span class="char-block"><span class="pinyin">méi shì</span><span class="hanzi">没 事<span class="tooltiptext">нищо</span></span></span>
+        <span class="hanzi">，</span>
+        <span class="char-block"><span class="pinyin">bù</span><span class="hanzi">不<span class="tooltiptext">не</span></span></span>
+        <span class="char-block"><span class="pinyin">jí</span><span class="hanzi">急<span class="tooltiptext">спешен</span></span></span>
+        <span class="hanzi">！</span>
+        <span class="char-block"><span class="pinyin">xīn kǔ le</span><span class="hanzi">辛 苦 了<span class="tooltiptext">потрудихте се, мъчихте се, благодаря за усилията</span></span></span>
+        <span class="hanzi">！</span>
+    </div>
+    <span class="bulgarian">Хаха! Няма проблем, не е спешно! Благодаря за усилията!</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue14.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 15 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">bù xīn kǔ</span><span class="hanzi">不 辛 苦<span class="tooltiptext">не, не, няма проблем</span></span></span>
+        <span class="hanzi">，</span>
+        <span class="char-block"><span class="pinyin">bù xīn kǔ</span><span class="hanzi">不 辛 苦<span class="tooltiptext">не, не, няма проблем</span></span></span>
+        <span class="hanzi">。</span>
+    </div>
+    <span class="bulgarian">Няма проблем, няма проблем.</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue15.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 16 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">shǒu jī</span><span class="hanzi">手 机<span class="tooltiptext">мобилен телефон</span></span></span>
+        <span class="char-block"><span class="pinyin">wěi</span><span class="hanzi">尾<span class="tooltiptext">опашка (尾巴)</span></span></span>
+        <span class="char-block"><span class="pinyin">hào</span><span class="hanzi">号<span class="tooltiptext">номер</span></span></span>
+        <span class="char-block"><span class="pinyin">shì</span><span class="hanzi">是<span class="tooltiptext">е</span></span></span>
+        <span class="char-block"><span class="pinyin">duō shao</span><span class="hanzi">多 少<span class="tooltiptext">колко</span></span></span>
+        <span class="hanzi">？</span>
+    </div>
+    <span class="bulgarian">Какви са последните цифри на телефона Ви?</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue16.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 17 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">bā</span><span class="hanzi">8<span class="tooltiptext"></span></span></span>
+        <span class="char-block"><span class="pinyin">bā</span><span class="hanzi">8<span class="tooltiptext"></span></span></span>
+        <span class="char-block"><span class="pinyin">bā</span><span class="hanzi">8<span class="tooltiptext"></span></span></span>
+        <span class="char-block"><span class="pinyin">bā</span><span class="hanzi">8<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">。</span>
+    </div>
+    <span class="bulgarian">8888.</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue17.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 18 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">hǎo de</span><span class="hanzi">好 的<span class="tooltiptext">добре</span></span></span>
+        <span class="hanzi">！</span>
+        <span class="char-block"><span class="pinyin">qǐng</span><span class="hanzi">请<span class="tooltiptext">моля</span></span></span>
+        <span class="char-block"><span class="pinyin">jì</span><span class="hanzi">系<span class="tooltiptext">закопчавате</span></span></span>
+        <span class="char-block"><span class="pinyin">hǎo</span><span class="hanzi">好<span class="tooltiptext">добре / готово</span></span></span>
+        <span class="char-block"><span class="pinyin">ān quán</span><span class="hanzi">安 全<span class="tooltiptext">безопасност</span></span></span>
+        <span class="char-block"><span class="pinyin">dài</span><span class="hanzi">带<span class="tooltiptext">колан (腰带=колан)</span></span></span>
+        <span class="hanzi">。</span>
+    </div>
+    <span class="bulgarian">Добре! Моля, сложете предпазния колан.</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue18.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 19 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">qù</span><span class="hanzi">去<span class="tooltiptext">отивате</span></span></span>
+        <span class="hanzi">“</span>
+        <span class="char-block"><span class="pinyin">dōngfāng míngzhū</span><span class="hanzi">东 方 明 珠<span class="tooltiptext">Перлата на изтока<br>(телевизионна кула в Шанхай)</span></span></span>
+        <span class="char-block"><span class="pinyin">gōngyuán</span><span class="hanzi">公 园<span class="tooltiptext">парк</span></span></span>
+        <span class="char-block"><span class="pinyin">běimén</span><span class="hanzi">北 门<span class="tooltiptext">северна порта</span></span></span>
+        <span class="hanzi">”</span>
+        <span class="hanzi">，</span>
+        <span class="char-block"><span class="pinyin">duì</span><span class="hanzi">对<span class="tooltiptext">правилно</span></span></span>
+        <span class="char-block"><span class="pinyin">ma</span><span class="hanzi">吗<span class="tooltiptext">ли</span></span></span>
+        <span class="hanzi">？</span>
+    </div>
+    <span class="bulgarian">Отиваме в „Северната порта на парка Перлата на изтока“, нали?</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue19.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 20 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">duì</span><span class="hanzi">对<span class="tooltiptext">да</span></span></span>
+        <span class="hanzi">！</span>
+    </div>
+    <span class="bulgarian">Да!</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue20.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 21 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="hanzi">（</span>
+        <span class="char-block"><span class="pinyin">guò le</span><span class="hanzi">过了<span class="tooltiptext">мина</span></span></span>
+        <span class="char-block"><span class="pinyin">yí huìr </span><span class="hanzi">一会儿<span class="tooltiptext">един момент</span></span></span>
+        <span class="hanzi">）</span>
+    </div>
+    <span class="bulgarian">(след малко)</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue21.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 22 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">dào lе</span><span class="hanzi">到 了<span class="tooltiptext">пристигнахме</span></span></span>
+        <span class="hanzi">！</span>
+        <span class="char-block"><span class="pinyin">yǒukòng</span><span class="hanzi">有空<span class="tooltiptext">когато имате време</span></span></span>
+        <span class="char-block"><span class="pinyin">zài</span><span class="hanzi">在<span class="tooltiptext">в</span></span></span>
+        <span class="char-block"><span class="pinyin">APP</span><span class="hanzi">APP<span class="tooltiptext">приложението</span></span></span>
+        <span class="char-block"><span class="pinyin">shang</span><span class="hanzi">上<span class="tooltiptext">(在……上)</span></span></span>
+        <span class="char-block"><span class="pinyin">fù</span><span class="hanzi">付<span class="tooltiptext">платите</span></span></span>
+        <span class="char-block"><span class="pinyin">yí xià</span><span class="hanzi">一下<span class="tooltiptext">(Отнася се до завършването на действие за едно или кратък период от време. ) (учтиво)</span></span></span>
+        <span class="char-block"><span class="pinyin">jiù</span><span class="hanzi">就<span class="tooltiptext"></span></span></span>
+        <span class="char-block"><span class="pinyin">xíng</span><span class="hanzi">行<span class="tooltiptext">става / ок</span></span></span>
+        <span class="hanzi">。</span>
+    </div>
+    <span class="bulgarian">Пристигнахме! Когато имате време, само да платите в приложението и готово.</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue22.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 23 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">hǎo de</span><span class="hanzi">好 的<span class="tooltiptext">добре</span></span></span>
+        <span class="hanzi">！</span>
+        <span class="char-block"><span class="pinyin">xiè xie</span><span class="hanzi">谢 谢<span class="tooltiptext">благодаря</span></span></span>
+        <span class="hanzi">！</span>
+        <span class="char-block"><span class="pinyin">zài jiàn</span><span class="hanzi">再 见<span class="tooltiptext">довиждане</span></span></span>
+        <span class="hanzi">！</span>
+    </div>
+    <span class="bulgarian">Добре! Благодаря! Довиждане!</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue23.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+    </div>
+</div>
+
+<!-- 24 -->
+<div class="dialogue">
+    <div class="sentence-container">
+        <span class="char-block"><span class="pinyin">méi shì</span><span class="hanzi">没 事<span class="tooltiptext">нищо / няма проблем</span></span></span>
+        <span class="char-block"><span class="pinyin">méi shì</span><span class="hanzi">没 事<span class="tooltiptext">нищо / няма проблем</span></span></span>
+        <span class="hanzi">，</span>
+        <span class="char-block"><span class="pinyin">wán</span><span class="hanzi">玩<span class="tooltiptext">играете / забавлявате се</span></span></span>
+        <span class="char-block"><span class="pinyin">de</span><span class="hanzi">得<span class="tooltiptext"></span></span></span>
+        <span class="char-block"><span class="pinyin">kāi xīn</span><span class="hanzi">开 心<span class="tooltiptext">щастлив</span></span></span>
+        <span class="char-block"><span class="pinyin">ya</span><span class="hanzi">呀<span class="tooltiptext"></span></span></span>
+        <span class="hanzi">！</span>
+    </div>
+    <span class="bulgarian">Няма проблем, приятно прекарване!</span>
+    <div class="button-container">
+        <button class="play-btn" data-audio="dialogue24.mp3">▶ 播放</button>
+        <button class="sentence-control-btn hide-pinyin-btn">隐藏拼音</button>
+        <button class="sentence-control-btn hide-hanzi-btn">隐藏汉字</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="content">
+            <div class="dialogue-container">
+                <div class="dialogue">
+                    <div class="section-title">Въпроси</div>
+            
+                    <div class="sentence-container">
+    <span class="char-block"><span class="pinyin">tā men</span><span class="hanzi">他们<span class="tooltiptext">те</span></span></span>
+    <span class="char-block"><span class="pinyin">cóng</span><span class="hanzi">从<span class="tooltiptext">от</span></span></span>
+    <span class="char-block"><span class="pinyin">nǎ lǐ</span><span class="hanzi">哪里<span class="tooltiptext">къде</span></span></span>
+    <span class="char-block"><span class="pinyin">chū fā</span><span class="hanzi">出发<span class="tooltiptext">тръгват</span></span></span>
+    <span class="hanzi">？</span>
+</div>
+<span class="bulgarian">Откъде тръгват те?</span>
+
+
+    <div class="sentence-container" style="margin-top: 20px;">
+    <span class="char-block"><span class="pinyin">mù dì</span><span class="hanzi">目 的<span class="tooltiptext">цел</span></span></span>
+    <span class="char-block"><span class="pinyin">dì</span><span class="hanzi">地<span class="tooltiptext">(地方，地点：място)</span></span></span>
+    <span class="char-block"><span class="pinyin">shì</span><span class="hanzi">是<span class="tooltiptext">е</span></span></span>
+    <span class="char-block"><span class="pinyin">nǎ lǐ</span><span class="hanzi">哪 里<span class="tooltiptext">къде</span></span></span>
+    <span class="hanzi">？</span>
+</div>
+<span class="bulgarian">Коя е дестинацията?</span>
+
+
+    <div class="sentence-container" style="margin-top: 20px;">
+    <span class="char-block"><span class="pinyin">tā men</span><span class="hanzi">他们<span class="tooltiptext">те</span></span></span>
+    <span class="char-block"><span class="pinyin">dǎ</span><span class="hanzi">打<span class="tooltiptext">(打车=вземам такси)</span></span></span>
+    <span class="char-block"><span class="pinyin">de</span><span class="hanzi">的<span class="tooltiptext"></span></span></span>
+    <span class="char-block"><span class="pinyin">chē</span><span class="hanzi">车<span class="tooltiptext">кола / превозно средство</span></span></span>
+    <span class="char-block"><span class="pinyin">shì</span><span class="hanzi">是<span class="tooltiptext">е</span></span></span>
+    <span class="char-block"><span class="pinyin">shén me</span><span class="hanzi">什么<span class="tooltiptext">какъв</span></span></span>
+    <span class="char-block"><span class="pinyin">yán sè</span><span class="hanzi">颜色<span class="tooltiptext">цвят</span></span></span>
+    <span class="char-block"><span class="pinyin">de</span><span class="hanzi">的<span class="tooltiptext"></span></span></span>
+    <span class="hanzi">？</span>
+</div>
+<span class="bulgarian">Какъв цвят е таксито, което те взимат?</span>
+
+                    
+    <div class="sentence-container" style="margin-top: 20px;">
+    <span class="char-block"><span class="pinyin">sī jī</span><span class="hanzi">司机<span class="tooltiptext">шофьорът</span></span></span>
+    <span class="char-block"><span class="pinyin">wèi shén me</span><span class="hanzi">为什么<span class="tooltiptext">защо</span></span></span>
+    <span class="char-block"><span class="pinyin">lái wǎn le</span><span class="hanzi">来晚了<span class="tooltiptext">закъсня</span></span></span>
+    <span class="hanzi">？</span>
+</div>
+<span class="bulgarian">Шофьорът защо е закъснял?</span>
+                </div>
+    
+
+
+            
+                <div class="dialogue">
+                    <div class="section-title">滴滴打车：多重业务，更多选择</div>
+                    
+                    <div class="link-container">
+                        <a href="https://www.didiglobal.com/" target="_blank" rel="noopener noreferrer">查看完整文章</a>
+                    </div>
+
+
+                  <div class="sentence-container">
+    <span class="char-block"><span class="pinyin">kuài sù</span><span class="hanzi">快速<span class="tooltiptext">бърз</span></span></span>
+    <span class="char-block"><span class="pinyin">de</span><span class="hanzi">的<span class="tooltiptext"></span></span></span>
+    <span class="char-block"><span class="pinyin">xiǎng yìng</span><span class="hanzi">响应<span class="tooltiptext">отговор</span></span></span>
+    <span class="hanzi">，</span>
+    <span class="char-block"><span class="pinyin">shí huì</span><span class="hanzi">实惠<span class="tooltiptext">достъпна</span></span></span>
+    <span class="char-block"><span class="pinyin">de</span><span class="hanzi">的<span class="tooltiptext"></span></span></span>
+    <span class="char-block"><span class="pinyin">jià gé</span><span class="hanzi">价格<span class="tooltiptext">цена</span></span></span>
+</div>
+<span class="bulgarian">Бърз отговор, достъпна цена, </span>
+
+                    <div class="sentence-container" style="margin-top: 20px;">
+    <span class="char-block"><span class="pinyin">wèi</span><span class="hanzi">为<span class="tooltiptext">за</span></span></span>
+    <span class="char-block"><span class="pinyin">dà zhòng</span><span class="hanzi">大众<span class="tooltiptext">обществеността</span></span></span>
+    <span class="char-block"><span class="pinyin">tí gōng</span><span class="hanzi">提供<span class="tooltiptext">предоставя</span></span></span>
+    <span class="char-block"><span class="pinyin">gèng</span><span class="hanzi">更<span class="tooltiptext">по-</span></span></span>
+    <span class="char-block"><span class="pinyin">gāo xiào</span><span class="hanzi">高效<span class="tooltiptext">ефективни</span></span></span>
+    <span class="char-block"><span class="pinyin">de</span><span class="hanzi">的<span class="tooltiptext"></span></span></span>
+    <span class="char-block"><span class="pinyin">fú wù</span><span class="hanzi">服务<span class="tooltiptext">услуги</span></span></span>
+    <span class="hanzi">。</span>
+                    </div>
+                    <span class="bulgarian">предоставяйки на обществеността по-ефективни услуги.</span>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        // 音频播放管理
+        const audioPlayer = document.getElementById('audioPlayer');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        let currentAudio = null;
+        
+        // 拼音和汉字控制功能
+        document.getElementById('hideAllPinyin').addEventListener('click', function() {
+            const allPinyin = document.querySelectorAll('.pinyin');
+            allPinyin.forEach(pinyin => {
+                pinyin.classList.add('hidden');
+            });
+        });
+        
+        document.getElementById('hideAllHanzi').addEventListener('click', function() {
+            const allHanzi = document.querySelectorAll('.hanzi');
+            allHanzi.forEach(hanzi => {
+                hanzi.classList.add('hidden');
+            });
+        });
+        
+        document.getElementById('resetAll').addEventListener('click', function() {
+            // 显示所有拼音
+            const allPinyin = document.querySelectorAll('.pinyin');
+            allPinyin.forEach(pinyin => {
+                pinyin.classList.remove('hidden');
+            });
+            
+            // 显示所有汉字
+            const allHanzi = document.querySelectorAll('.hanzi');
+            allHanzi.forEach(hanzi => {
+                hanzi.classList.remove('hidden');
+            });
+        });
+        
+        // 优化后的音频播放函数
+        function playSentenceAudio(filename) {
+            // 如果正在播放其他音频，先暂停
+            if (currentAudio && !audioPlayer.paused) {
+                audioPlayer.pause();
+            }
+            
+            // 显示加载指示器
+            loadingIndicator.style.display = 'block';
+            
+            // 设置音频源
+            audioPlayer.src = filename;
+            
+            // 播放音频
+            const playPromise = audioPlayer.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // 音频开始播放
+                    loadingIndicator.style.display = 'none';
+                    currentAudio = filename;
+                }).catch(error => {
+                    // 音频播放失败
+                    console.log("音频播放失败: ", error);
+                    loadingIndicator.style.display = 'none';
+                    alert("音频文件不存在或无法播放，请确保音频文件路径正确。");
+                });
+            }
+        }
+        
+        // 音频播放结束事件
+        audioPlayer.addEventListener('ended', () => {
+            loadingIndicator.style.display = 'none';
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const dialogues = document.querySelectorAll('.dialogue');
+            const playButtons = document.querySelectorAll('.play-btn');
+            const hidePinyinButtons = document.querySelectorAll('.hide-pinyin-btn');
+            const hideHanziButtons = document.querySelectorAll('.hide-hanzi-btn');
+            
+            // 为播放按钮添加事件监听器
+            playButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const audioFile = this.getAttribute('data-audio');
+                    if (audioFile) {
+                        playSentenceAudio(audioFile);
+                    }
+                });
+            });
+            
+            // 为每个句子的"隐藏拼音"按钮添加事件
+            hidePinyinButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const dialogue = this.closest('.dialogue');
+                    const pinyinInDialogue = dialogue.querySelectorAll('.pinyin');
+                    pinyinInDialogue.forEach(pinyin => {
+                        pinyin.classList.add('hidden');
+                    });
+                });
+            });
+            
+            // 为每个句子的"隐藏汉字"按钮添加事件
+            hideHanziButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const dialogue = this.closest('.dialogue');
+                    const hanziInDialogue = dialogue.querySelectorAll('.hanzi');
+                    hanziInDialogue.forEach(hanzi => {
+                        hanzi.classList.add('hidden');
+                    });
+                });
+            });
+            
+            // 交互动画
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            dialogues.forEach(dialogue => {
+                dialogue.style.opacity = '0';
+                dialogue.style.transform = 'translateY(20px)';
+                dialogue.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(dialogue);
+            });
+            
+            // 工具提示适配手机和电脑
+            const hanziElements = document.querySelectorAll('.hanzi');
+            let activeHanzi = null;
+            
+            // 检测是否为触摸设备
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            
+            // 添加点击/触摸事件
+            hanziElements.forEach(hanzi => {
+                if (isTouchDevice) {
+                    // 移动设备使用点击事件
+                    hanzi.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        
+                        // 如果点击的是同一个汉字，关闭工具提示
+                        if (activeHanzi === this) {
+                            this.classList.remove('active');
+                            activeHanzi = null;
+                        } else {
+                            // 关闭之前激活的汉字
+                            if (activeHanzi) {
+                                activeHanzi.classList.remove('active');
+                            }
+                            
+                            // 激活当前汉字
+                            this.classList.add('active');
+                            activeHanzi = this;
+                        }
+                    });
+                } else {
+                    // 电脑设备使用鼠标事件
+                    hanzi.addEventListener('mouseenter', function() {
+                        this.classList.add('active');
+                    });
+                    
+                    hanzi.addEventListener('mouseleave', function() {
+                        this.classList.remove('active');
+                    });
+                }
+            });
+            
+            // 点击页面其他位置关闭工具提示
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.hanzi') && activeHanzi) {
+                    activeHanzi.classList.remove('active');
+                    activeHanzi = null;
+                }
+            });
+            
+            // 移动设备上的额外优化
+            if (isTouchDevice) {
+                // 防止双击缩放
+                let lastTouchEnd = 0;
+                document.addEventListener('touchend', function(e) {
+                    const now = (new Date()).getTime();
+                    if (now - lastTouchEnd <= 300) {
+                        e.preventDefault();
+                    }
+                    lastTouchEnd = now;
+                }, false);
+                
+                // 优化工具提示在移动设备上的显示
+                const style = document.createElement('style');
+                style.textContent = `
+                    @media (hover: none) and (pointer: coarse) {
+                        .tooltiptext {
+                            position: fixed;
+                            bottom: auto;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                            margin-bottom: 0;
+                            z-index: 10000;
+                            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                            max-width: 80vw;
+                            text-align: center;
+                        }
+                        
+                        .tooltiptext::after {
+                            display: none;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            // 性能优化：预加载关键资源
+            const preloadLinks = [
+                'mainuanhuodeyifu1.mp3',
+                'mainuanhuodeyifu11.mp3'
+            ];
+            
+            preloadLinks.forEach(link => {
+                const preload = document.createElement('link');
+                preload.rel = 'preload';
+                preload.as = 'audio';
+                preload.href = link;
+                document.head.appendChild(preload);
+            });
+        });
+    </script>
+</body>
+</html>

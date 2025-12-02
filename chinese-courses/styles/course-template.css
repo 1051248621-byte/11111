@@ -1,0 +1,373 @@
+/* 课件通用样式 */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --accent-color: #FF69B4;
+    --light-bg: #f5f7fa;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-radius: 10px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+body {
+    background: var(--light-bg);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 顶部栏 */
+.course-topbar {
+    background: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topbar-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-btn {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.back-btn:hover {
+    background: rgba(52, 152, 219, 0.1);
+}
+
+.course-meta {
+    display: flex;
+    gap: 15px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.lesson-count, .course-category {
+    background: #f0f0f0;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* 课件标题 */
+.course-header {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.course-title {
+    font-size: 3.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.course-subtitle {
+    font-size: 1.5rem;
+    color: #666;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.pinyin {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+.translation {
+    color: var(--primary-color);
+    font-style: italic;
+}
+
+/* 控制栏 */
+.course-controls {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 12px 24px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.control-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 课件内容 */
+.course-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+.lesson-container {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+}
+
+.lesson {
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.lesson:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.lesson-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.lesson-header h3 {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.play-btn {
+    padding: 8px 20px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.play-btn:hover {
+    background: #FF1493;
+}
+
+/* 句子样式 */
+.sentence {
+    margin-bottom: 25px;
+}
+
+.chinese {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.hanzi {
+    font-size: 2.2rem;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+}
+
+.hanzi:hover {
+    background: rgba(255, 105, 180, 0.1);
+    color: var(--accent-color);
+}
+
+.pinyin {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.translation {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    font-style: italic;
+    padding: 10px 15px;
+    background: rgba(52, 152, 219, 0.05);
+    border-radius: 8px;
+    border-left: 3px solid var(--primary-color);
+}
+
+/* 词汇表 */
+.vocabulary {
+    margin-top: 25px;
+}
+
+.vocabulary h4 {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #eee;
+}
+
+.word-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.word-item:hover {
+    background: #f0f0f0;
+    transform: translateX(5px);
+}
+
+.word-hanzi {
+    font-size: 1.3rem;
+    font-weight: 600;
+    min-width: 60px;
+}
+
+.word-pinyin {
+    color: var(--accent-color);
+    font-weight: 500;
+    min-width: 100px;
+}
+
+.word-meaning {
+    color: #666;
+}
+
+/* 练习部分 */
+.exercise {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 2px dashed #ddd;
+}
+
+.exercise h3 {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+.exercise-item {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.exercise-item p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.answer-box {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: vertical;
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+
+.answer-box:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.submit-btn {
+    padding: 12px 30px;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.submit-btn:hover {
+    background: #27ae60;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 页脚 */
+.course-footer {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-size: 0.9rem;
+    border-top: 1px solid #eee;
+}
+
+.course-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.course-footer a:hover {
+    text-decoration: underline;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .course-title {
+        font-size: 2.5rem;
+    }
+    
+    .course-subtitle {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .lesson-container {
+        padding: 20px;
+    }
+    
+    .hanzi {
+        font-size: 1.8rem;
+    }
+    
+    .word-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}

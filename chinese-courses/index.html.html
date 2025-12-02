@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文课件库</title>
+    <!-- 使用相对路径，确保Netlify能找到 -->
+    <link rel="stylesheet" href="./styles/main.css">
+    <!-- 添加favicon避免404 -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>中文课件库</h1>
+                <p>所有课件一站式访问</p>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="搜索课件...">
+                <button id="searchBtn">🔍</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+        <!-- 统计信息 -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number" id="totalCourses">0</span>
+                <span class="stat-label">总课件数</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalLessons">0</span>
+                <span class="stat-label">总课程数</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="visibleCourses">0</span>
+                <span class="stat-label">显示课件</span>
+            </div>
+        </div>
+
+        <!-- 课件网格 -->
+        <div class="courses-grid" id="coursesGrid">
+            <!-- 课件卡片将通过JavaScript动态生成 -->
+        </div>
+
+        <!-- 空状态 -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">📚</div>
+            <h3>未找到课件</h3>
+            <p>尝试使用不同的搜索词，或<a href="javascript:void(0)" id="resetSearch">重置搜索</a></p>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>© 2023 中文课件库 | 所有课件一览无余</p>
+            <p class="footer-note">点击任意课件卡片开始学习</p>
+        </div>
+    </footer>
+
+    <!-- 使用正确的脚本路径 -->
+    <script src="./scripts/main.js"></script>
+    
+    <!-- 添加404错误处理 -->
+    <script>
+        // 处理404错误
+        window.addEventListener('error', function(e) {
+            console.error('加载资源失败:', e.target.src || e.target.href);
+        });
+    </script>
+</body>
+</html>

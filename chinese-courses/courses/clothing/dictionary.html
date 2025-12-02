@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中保服装词典</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --jacket: #4361ee;
+            --innerwear: #f72585;
+            --shoes: #4cc9f0;
+            --feature: #3a0ca3;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --card-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e2e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, var(--jacket) 0%, var(--feature) 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            position: relative;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            position: relative;
+            font-weight: 300;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .search-box {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 16px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            padding-left: 55px;
+            background: white;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+        }
+        
+        .search-box input:focus + i {
+            color: var(--jacket);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .filter-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .filter-btn.active {
+            color: white;
+        }
+        
+        .filter-btn[data-category="jacket"] {
+            border-left: 5px solid var(--jacket);
+        }
+        
+        .filter-btn[data-category="jacket"].active {
+            background: var(--jacket);
+        }
+        
+        .filter-btn[data-category="innerwear"] {
+            border-left: 5px solid var(--innerwear);
+        }
+        
+        .filter-btn[data-category="innerwear"].active {
+            background: var(--innerwear);
+        }
+        
+        .filter-btn[data-category="shoes"] {
+            border-left: 5px solid var(--shoes);
+        }
+        
+        .filter-btn[data-category="shoes"].active {
+            background: var(--shoes);
+        }
+        
+        .filter-btn[data-category="feature"] {
+            border-left: 5px solid var(--feature);
+        }
+        
+        .filter-btn[data-category="feature"].active {
+            background: var(--feature);
+        }
+        
+        .vocabulary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .vocab-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .vocab-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .card-header {
+            padding: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 140px;
+        }
+        
+        .vocab-card[data-category="jacket"] .card-header {
+            background: linear-gradient(135deg, var(--jacket) 0%, #3a56e4 100%);
+        }
+        
+        .vocab-card[data-category="innerwear"] .card-header {
+            background: linear-gradient(135deg, var(--innerwear) 0%, #e41a72 100%);
+        }
+        
+        /* 特殊样式：马甲/坎肩卡片 - 一半深蓝一半粉红 */
+        .vest-card .card-header {
+            background: linear-gradient(to right, var(--jacket) 0%, var(--jacket) 50%, var(--innerwear) 50%, var(--innerwear) 100%);
+            position: relative;
+        }
+        
+        .vest-card .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 100%;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .vest-card .chinese {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .vest-card .pinyin {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .vocab-card[data-category="shoes"] .card-header {
+            background: linear-gradient(135deg, var(--shoes) 0%, #2fb5e0 100%);
+        }
+        
+        .vocab-card[data-category="feature"] .card-header {
+            background: linear-gradient(135deg, var(--feature) 0%, #2d2794 100%);
+        }
+        
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(40px, -40px);
+        }
+        
+        .chinese {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .pinyin {
+            font-size: 17px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+        
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .translation {
+            font-size: 19px;
+            margin-bottom: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .vocab-card[data-category="jacket"] .translation {
+            color: var(--jacket);
+        }
+        
+        .vocab-card[data-category="innerwear"] .translation {
+            color: var(--innerwear);
+        }
+        
+        .vest-card .translation {
+            background: linear-gradient(to right, var(--jacket) 0%, var(--innerwear) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .vocab-card[data-category="shoes"] .translation {
+            color: var(--shoes);
+        }
+        
+        .vocab-card[data-category="feature"] .translation {
+            color: var(--feature);
+        }
+        
+        .explanation {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-top: auto;
+        }
+        
+        .card-footer {
+            padding: 18px 25px;
+            background: var(--light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .category {
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .vocab-card[data-category="jacket"] .category {
+            background: var(--jacket);
+        }
+        
+        .vocab-card[data-category="innerwear"] .category {
+            background: var(--innerwear);
+        }
+        
+        /* 特殊样式：马甲/坎肩卡片底部显示两个标签 */
+        .vest-card .card-footer .categories {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .vest-card .category.jacket {
+            background: var(--jacket);
+        }
+        
+        .vest-card .category.innerwear {
+            background: var(--innerwear);
+        }
+        
+        .vocab-card[data-category="shoes"] .category {
+            background: var(--shoes);
+        }
+        
+        .vocab-card[data-category="feature"] .category {
+            background: var(--feature);
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 17px;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .action-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .vocab-card[data-category="jacket"] .action-btn:hover {
+            color: var(--jacket);
+        }
+        
+        .vocab-card[data-category="innerwear"] .action-btn:hover {
+            color: var(--innerwear);
+        }
+        
+        .vest-card .action-btn:hover {
+            background: linear-gradient(to right, var(--jacket) 0%, var(--innerwear) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .vocab-card[data-category="shoes"] .action-btn:hover {
+            color: var(--shoes);
+        }
+        
+        .vocab-card[data-category="feature"] .action-btn:hover {
+            color: var(--feature);
+        }
+        
+        .toggle-view {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+        
+        .toggle-btn {
+            background: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toggle-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .toggle-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .toggle-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .toggle-btn.active {
+            background: var(--jacket);
+            color: white;
+        }
+        
+        .stats {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: var(--gray);
+            font-size: 15px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            color: var(--gray);
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .no-results i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+        
+        .no-results h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .no-results p {
+            font-size: 16px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .vocabulary-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .filter-btn {
+                flex-shrink: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 30px 15px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .vocabulary-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-header {
+                padding: 20px;
+                min-height: 120px;
+            }
+            
+            .chinese {
+                font-size: 28px;
+            }
+            
+            .pinyin {
+                font-size: 15px;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+            
+            .translation {
+                font-size: 17px;
+            }
+            
+            .explanation {
+                font-size: 14px;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .vocab-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .vocab-card:nth-child(2) { animation-delay: 0.05s; }
+        .vocab-card:nth-child(3) { animation-delay: 0.1s; }
+        .vocab-card:nth-child(4) { animation-delay: 0.15s; }
+        .vocab-card:nth-child(5) { animation-delay: 0.2s; }
+        .vocab-card:nth-child(6) { animation-delay: 0.25s; }
+        .vocab-card:nth-child(7) { animation-delay: 0.3s; }
+        .vocab-card:nth-child(8) { animation-delay: 0.35s; }
+        .vocab-card:nth-child(9) { animation-delay: 0.4s; }
+        .vocab-card:nth-child(10) { animation-delay: 0.45s; }
+        .vocab-card:nth-child(11) { animation-delay: 0.5s; }
+        .vocab-card:nth-child(12) { animation-delay: 0.55s; }
+        .vocab-card:nth-child(13) { animation-delay: 0.6s; }
+        .vocab-card:nth-child(14) { animation-delay: 0.65s; }
+        .vocab-card:nth-child(15) { animation-delay: 0.7s; }
+        
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>词汇 —— 秋装、冬装</h1>
+            <p class="subtitle"> Лексика - есенни и зимни дрехи </p>
+            <p class="subtitle"></p>
+        </header>
+        
+        <div class="controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="搜索中文或保加利亚语词汇...">
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">
+                    <i class="fas fa-layer-group"></i> 全部
+                </button>
+                <button class="filter-btn" data-category="jacket">
+                    <i class="fas fa-vest"></i> 外套
+                </button>
+                <button class="filter-btn" data-category="innerwear">
+                    <i class="fas fa-tshirt"></i> 内搭及其他
+                </button>
+                <button class="filter-btn" data-category="shoes">
+                    <i class="fas fa-shoe-prints"></i> 鞋子
+                </button>
+                <button class="filter-btn" data-category="feature">
+                    <i class="fas fa-wind"></i> 特性
+                </button>
+            </div>
+        </div>
+        
+        <div class="toggle-view">
+            <button class="toggle-btn active" id="togglePinyin">
+                <i class="fas fa-language"></i> 显示拼音
+            </button>
+        </div>
+        
+        <div class="stats">
+            找到 <span id="wordCount">22</span> 个词汇
+        </div>
+        
+        <div class="vocabulary-grid" id="vocabularyGrid">
+            <!-- 词汇卡片将通过JavaScript动态生成 -->
+        </div>
+        
+
+    </div>
+
+    <script>
+        // 词汇数据 - 按照新分类整理，使用保加利亚语解释
+        const vocabularyData = [
+            // 外套类
+            {
+                chinese: "外套",
+                pinyin: "wài tào",
+                translation: "връхна дреха",
+                explanation: "",
+                category: "jacket"
+            },
+            {
+                chinese: "夹克",
+                pinyin: "jiá kè",
+                translation: "яке",
+                explanation: "",
+                category: "jacket"
+            },
+            {
+                chinese: "皮衣/皮夹克",
+                pinyin: "pí yī/pí jiá kè",
+                translation: "кожено яке",
+                explanation: "",
+                category: "jacket"
+            },
+            {
+                chinese: "冲锋衣",
+                pinyin: "chōng fēng yī",
+                translation: "яке за дейности на открито",
+                explanation: "Яке за открити дейности (обикновено се отнася само за външния слой, а не за вътрешните слоеве).",
+                category: "jacket",
+                details: "В професионален контекст думата '冲锋衣' може да включва три слоя – вътрешен (за отвеждане на влагата), среден (за топлина) и външен (за защита от вятър и дъжд). Обикновено се разделят на 'хардшел' и 'софтшел'. В ежедневната употреба обаче тя се използва само за външното яке (връхната дреха)."
+            },
+            {
+                chinese: "羽绒服",
+                pinyin: "yǔ róng fú",
+                translation: "пухено яке",
+                explanation: "Топло яке, пълнено с пух.",
+                category: "jacket"
+            },
+            {
+                chinese: "派克服",
+                pinyin: "pài kè fú",
+                translation: "парка",
+                explanation: "",
+                category: "jacket"
+            },
+            {
+                chinese: "棉袄/棉服",
+                pinyin: "mián ǎo/mián fú",
+                translation: "зимно памучно яке",
+                explanation: "Зимно яке, пълнено с памук.",
+                category: "jacket"
+            },
+            {
+                chinese: "大衣",
+                pinyin: "dà yī",
+                translation: "палто",
+                explanation: "Палто (само за официални униформи и т.н.).",
+                category: "jacket"
+            },
+            {
+                chinese: "羊毛大衣/呢子大衣",
+                pinyin: "yáng máo dà yī / ní zi dà yī",
+                translation: "вълнено палто",
+                explanation: "呢子ní zi – Вид по-дебел и плътен вълнен плат, често използван за изработка на униформи, палта и др..",
+                category: "jacket"
+            },
+            
+            // 内搭及其他类
+            {
+                chinese: "马甲/坎肩",
+                pinyin: "mǎ jiǎ/kǎn jiān",
+                translation: "жилетка (без ръкави)",
+                explanation: "",
+                category: "innerwear",
+                isVest: true  // 标记为马甲类，需要特殊样式
+            },
+            {
+                chinese: "卫衣",
+                pinyin: "wèi yī",
+                translation: "суичър",
+                explanation: "",
+                category: "innerwear"
+            },
+            {
+                chinese: "加绒卫衣",
+                pinyin: "jiā róng wèi yī",
+                translation: "суичър с подплата от пух",
+                explanation: "",
+                category: "innerwear"
+            },
+            {
+                chinese: "连帽卫衣/帽衫",
+                pinyin: "lián mào wèi yī/mào shān",
+                translation: "суичър с качулка",
+                explanation: "",
+                category: "innerwear"
+            },
+            {
+                chinese: "羊毛衫",
+                pinyin: "yáng máo shān",
+                translation: "вълнен пуловер",
+                explanation: "",
+                category: "innerwear"
+            },
+            
+            // 鞋子类
+            {
+                chinese: "靴子",
+                pinyin: "xuē zi",
+                translation: "ботуши",
+                explanation: "",
+                category: "shoes"
+            },
+            
+            // 特性类
+            {
+                chinese: "防风",
+                pinyin: "fáng fēng",
+                translation: "ветроустойчив",
+                explanation: "Способен да блокира вятъра.",
+                category: "feature"
+            },
+            {
+                chinese: "透风",
+                pinyin: "tòu fēng",
+                translation: "пропускащ вятър",
+                explanation: "Позволява на вятъра да преминава.",
+                category: "feature"
+            },
+            {
+                chinese: "防水",
+                pinyin: "fáng shuǐ",
+                translation: "водоустойчив",
+                explanation: "Способен да предотврати проникването на вода.",
+                category: "feature"
+            },
+            {
+                chinese: "保暖",
+                pinyin: "bǎo nuǎn",
+                translation: "топъл",
+                explanation: "Способен да запазва топлината.",
+                category: "feature"
+            },
+            {
+                chinese: "呢子",
+                pinyin: "ní zi",
+                translation: "вид по-дебел и плътен вълнен плат",
+                explanation: "Вид по-дебел и плътен вълнен плат, често използван за изработка на униформи, палта и др.",
+                category: "feature"
+            }
+        ];
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            renderVocabulary(vocabularyData);
+            setupEventListeners();
+        });
+
+        // 渲染词汇卡片
+        function renderVocabulary(data) {
+            const grid = document.getElementById('vocabularyGrid');
+            grid.innerHTML = '';
+            
+            if (data.length === 0) {
+                grid.innerHTML = '<div class="no-results"><i class="fas fa-search"></i><h3>未找到匹配的词汇</h3><p>尝试使用其他搜索词或筛选条件</p></div>';
+                return;
+            }
+            
+            data.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'vocab-card';
+                card.dataset.category = item.category;
+                
+                // 如果是马甲，添加特殊类名
+                if (item.isVest) {
+                    card.classList.add('vest-card');
+                }
+                
+                // 为马甲卡片创建特殊底部（两个标签）
+                const footerHTML = item.isVest ? 
+                    `<div class="categories">
+                        <span class="category jacket">外套</span>
+                        <span class="category innerwear">内搭及其他</span>
+                    </div>
+                    <div class="actions">
+                        <button class="action-btn favorite-btn" title="添加到收藏">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="action-btn audio-btn" title="播放发音">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>` :
+                    `<span class="category">${getCategoryName(item.category)}</span>
+                    <div class="actions">
+                        <button class="action-btn favorite-btn" title="添加到收藏">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="action-btn audio-btn" title="播放发音">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>`;
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="chinese">${item.chinese}</div>
+                        <div class="pinyin">${item.pinyin}</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="translation">${item.translation}</div>
+                        <div class="explanation">${item.explanation}</div>
+                        ${item.details ? `<div class="explanation" style="margin-top: 10px; font-style: italic; border-left: 3px solid; padding-left: 10px;">${item.details}</div>` : ''}
+                    </div>
+                    <div class="card-footer">
+                        ${footerHTML}
+                    </div>
+                `;
+                
+                // 为详细说明添加边框颜色
+                if (item.details) {
+                    const detailsEl = card.querySelector('.explanation:last-child');
+                    if (detailsEl) {
+                        detailsEl.style.borderLeftColor = getCategoryColor(item.category);
+                    }
+                }
+                
+                grid.appendChild(card);
+            });
+            
+            document.getElementById('wordCount').textContent = data.length;
+        }
+
+        // 获取分类名称
+        function getCategoryName(category) {
+            const categories = {
+                'jacket': '外套',
+                'innerwear': '内搭及其他',
+                'shoes': '鞋子',
+                'feature': '特性'
+            };
+            return categories[category] || '其他';
+        }
+
+        // 获取分类颜色
+        function getCategoryColor(category) {
+            const colors = {
+                'jacket': '#4361ee',
+                'innerwear': '#f72585',
+                'shoes': '#4cc9f0',
+                'feature': '#3a0ca3'
+            };
+            return colors[category] || '#6c757d';
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 搜索功能
+            const searchInput = document.getElementById('searchInput');
+            let searchTimeout;
+            
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                
+                // 显示加载状态
+                const stats = document.querySelector('.stats');
+                const originalText = stats.innerHTML;
+                stats.innerHTML = '搜索中<span class="loading"></span>';
+                
+                searchTimeout = setTimeout(() => {
+                    filterVocabulary();
+                    stats.innerHTML = originalText;
+                }, 300);
+            });
+            
+            // 分类筛选
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 移除其他按钮的active类
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // 添加当前按钮的active类
+                    this.classList.add('active');
+                    filterVocabulary();
+                });
+            });
+            
+            // 拼音显示切换
+            const togglePinyin = document.getElementById('togglePinyin');
+            togglePinyin.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const pinyinElements = document.querySelectorAll('.pinyin');
+                pinyinElements.forEach(el => {
+                    el.style.display = this.classList.contains('active') ? 'block' : 'none';
+                });
+                
+                // 更新按钮文本
+                const icon = this.querySelector('i');
+                const text = this.classList.contains('active') ? '隐藏拼音' : '显示拼音';
+                this.innerHTML = `<i class="${icon.className}"></i> ${text}`;
+            });
+            
+            // 收藏按钮
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.favorite-btn')) {
+                    const btn = e.target.closest('.favorite-btn');
+                    const icon = btn.querySelector('i');
+                    const card = btn.closest('.vocab-card');
+                    const isVest = card.classList.contains('vest-card');
+                    
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        
+                        if (isVest) {
+                            icon.style.background = 'linear-gradient(to right, var(--jacket) 0%, var(--innerwear) 100%)';
+                            icon.style.webkitBackgroundClip = 'text';
+                            icon.style.webkitTextFillColor = 'transparent';
+                            icon.style.backgroundClip = 'text';
+                        } else {
+                            icon.style.color = getCategoryColor(card.dataset.category);
+                        }
+                        
+                        // 添加收藏动画
+                        btn.style.transform = 'scale(1.2)';
+                        setTimeout(() => {
+                            btn.style.transform = 'scale(1)';
+                        }, 200);
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        icon.style.color = '';
+                        icon.style.background = '';
+                        icon.style.webkitBackgroundClip = '';
+                        icon.style.webkitTextFillColor = '';
+                        icon.style.backgroundClip = '';
+                    }
+                }
+                
+                // 音频按钮
+                if (e.target.closest('.audio-btn')) {
+                    // 在实际应用中，这里会播放音频
+                    const btn = e.target.closest('.audio-btn');
+                    const card = btn.closest('.vocab-card');
+                    const chinese = card.querySelector('.chinese').textContent;
+                    
+                    // 添加播放动画
+                    btn.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        btn.style.transform = 'scale(1)';
+                    }, 200);
+                    
+                    // 模拟音频播放
+                    alert(`播放 "${chinese}" 的发音`);
+                }
+            });
+        }
+
+        // 筛选词汇
+        function filterVocabulary() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const activeCategory = document.querySelector('.filter-btn.active').dataset.category;
+            
+            const filteredData = vocabularyData.filter(item => {
+                const matchesSearch = 
+                    item.chinese.toLowerCase().includes(searchTerm) ||
+                    item.pinyin.toLowerCase().includes(searchTerm) ||
+                    item.translation.toLowerCase().includes(searchTerm) ||
+                    item.explanation.toLowerCase().includes(searchTerm);
+                
+                const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            renderVocabulary(filteredData);
+        }
+    </script>
+</body>
+</html>

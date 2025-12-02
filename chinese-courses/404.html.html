@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面未找到 - 中文课件库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .error-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: #FF6B6B;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        
+        .back-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .course-list {
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .course-list h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .course-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .course-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .course-list a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .course-list a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="error-icon">🔍</div>
+        <h1>页面未找到</h1>
+        <p>抱歉，您访问的页面不存在或已被移动。</p>
+        
+        <a href="./" class="back-btn">返回主页</a>
+        <a href="./index.html" class="back-btn">查看课件库</a>
+        
+        <div class="course-list">
+            <h3>所有可用课件：</h3>
+            <ul>
+                <li><a href="./courses/clothing.html">买暖和的衣服</a></li>
+                <li><a href="./courses/restaurant.html">餐厅点餐</a></li>
+                <li><a href="./courses/directions.html">问路与方向</a></li>
+                <li><a href="./courses/travel.html">旅行与交通</a></li>
+                <li><a href="./courses/interview.html">工作面试</a></li>
+                <li><a href="./courses/business.html">商务谈判</a></li>
+                <li><a href="./courses/medical.html">医疗与健康</a></li>
+                <li><a href="./courses/housing.html">租房与住房</a></li>
+                <li><a href="./courses/idioms.html">成语故事</a></li>
+                <li><a href="./courses/festivals.html">中国节日</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
